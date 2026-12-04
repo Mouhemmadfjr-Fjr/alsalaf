@@ -1,0 +1,7 @@
+[
+  {"id":"short-messages","name":"رسائل قصيرة","description":"الرسائل والمقالات المختصرة","folder":"files/short-messages/"},
+  {"id":"khattab-books","name":"مؤلفات الخطاب","description":"المؤلفات والكتابات","folder":"files/khattab-books/"},
+  {"id":"aqeedah","name":"العقيدة","description":"كتب ورسائل العقيدة","folder":"files/aqeedah/"},
+  {"id":"fiqh","name":"الفقه","description":"الكتب والمراجع الفقهية","folder":"files/fiqh/"},
+  {"id":"hadith","name":"الحديث","description":"كتب الحديث وشروحه","folder":"files/hadith/"}
+]

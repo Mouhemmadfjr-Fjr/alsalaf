@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14251f">
+  <link rel="icon" href="./assets/images/logo/profile-logo.jpeg">
+  <title>مكتبة أبي الخطاب للعلوم الشرعية</title>
+  <meta name="description" content="مكتبة شرعية رقمية للكتب والتغريدات والفوائد العلمية.">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية: مكتبة أبي الخطاب">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="23" />
+          <circle cx="26" cy="26" r="19" />
+          <path d="M12 19c5-2 10-1 14 2v15c-4-3-9-4-14-2zm28 0c-5-2-10-1-14 2v15c4-3 9-4 14-2zM26 21v15" />
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>أبو الخطاب</strong><small>للعلوم الشرعية</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+    <nav id="main-nav" class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="./index.html" aria-current="page">الرئيسية</a>
+      <a href="./pages/library.html">المكتبة الشرعية</a>
+      <a href="./pages/tweets.html">التغريدات والفوائد</a>
+      <a href="./pages/about.html">عن أبي الخطاب</a>
+      <a href="./pages/contact.html">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-badge" id="hero-eyebrow">مكتبة علمية شرعية</p>
+        <div class="hero-heading">
+          <h1><span class="hero-title-primary">العلمُ <em>نورٌ،</em></span><span class="hero-title-secondary">والكتابُ بابٌ إليه</span></h1>
+          <p class="hero-description">كتبُ المكتبة وفوائدُها المنشورة.</p>
+        </div>
+        <form id="global-search" class="search-box" role="search">
+          <label class="sr-only" for="search-input">البحث في الكتب والمؤلفين</label>
+          <input id="search-input" type="search" placeholder="ابحث عن كتاب أو مؤلف..." autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions">
+          <button class="search-submit" type="submit" data-mode="filter" aria-label="فتح خيارات الفلترة" aria-controls="filter-panel" aria-expanded="false">
+            <span class="search-button-icon" aria-hidden="true"></span>
+            <span class="search-button-text">فلترة</span><span class="filter-count" hidden>0</span>
+          </button>
+          <button class="search-clear" type="button" aria-label="مسح البحث" hidden>×</button>
+          <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="اقتراحات الكتب" hidden></div>
+          <div class="filter-panel" id="filter-panel" aria-label="خيارات الفلترة" hidden>
+            <fieldset><legend>التصنيف</legend><div class="filter-categories" id="filter-categories"></div></fieldset>
+            <div class="filter-fields">
+              <label>النوع<select id="filter-type"><option value="">الكل</option><option value="book">كتاب</option><option value="volume">مجلد</option></select></label>
+              <label>المؤلف<select id="filter-author"><option value="">كل المؤلفين</option></select></label>
+              <label>الترتيب<select id="filter-sort"><option value="date">الأحدث</option><option value="title">أبجدي</option></select></label>
+            </div>
+            <button type="button" class="clear-filters" id="clear-filters">مسح الكل</button>
+            <button type="button" class="apply-filters" id="apply-filters">عرض النتائج</button>
+          </div>
+          <div class="sr-only" id="search-status" aria-live="polite"></div>
+        </form>
+      </div>
+      <img class="hero-seal" src="./assets/images/logo/hero-seal.jpeg" alt="" aria-hidden="true">
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="library" aria-labelledby="categories-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">أقسام المكتبة</p>
+          <h2 id="categories-heading">المجلدات الشرعية</h2>
+        </div>
+        <a class="text-link" href="./pages/library.html">عرض المكتبة</a>
+      </div>
+      <div id="category-grid" class="card-grid"></div>
+    </section>
+
+    <section class="section" id="library-books" aria-labelledby="latest-books-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">إصدارات حديثة</p>
+          <h2 id="latest-books-heading">أحدث الكتب المضافة</h2>
+        </div>
+      </div>
+      <p class="library-countline" id="library-countline">ستة كتب ومجلدات في خمسة أقسام</p>
+      <div id="latest-books" class="card-grid"></div>
+    </section>
+
+    <section class="section" id="benefits" aria-labelledby="latest-tweets-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">فوائد مختارة</p>
+          <h2 id="latest-tweets-heading">أحدث التغريدات والفوائد</h2>
+        </div>
+        <a class="text-link" href="./pages/tweets.html">عرض الكل</a>
+      </div>
+      <div id="latest-tweets" class="tweet-grid"></div>
+    </section>
+
+    <section class="daily-quote" aria-label="آية أو حديث يتجدد كل ساعتين">
+      <blockquote id="daily-text">قال الله تعالى: ﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</blockquote>
+      <cite id="daily-source">سورة المجادلة — الآية 11</cite>
+    </section>
+
+    <section class="section about-grid" aria-labelledby="about-heading">
+      <div class="profile-portrait"><img src="./assets/images/logo/profile-logo.jpeg" alt="شعار مكتبة أبي الخطاب"></div>
+      <div class="bio-copy">
+        <p class="eyebrow">تعريف بالمشروع</p>
+        <h2 id="about-heading" style="font-family:Amiri,serif;font-size:clamp(32px,4vw,46px);color:var(--green-900);margin:4px 0 10px">أبو الخطاب نذير بن رجب الهايس</h2>
+        <p>طالب علم شرعي، وطالب جامعي في كلية الهندسة المدنية، أسأل الله تعالى أن يرزقني العلم النافع والعمل الصالح، وأن يجعل ما أكتبه وأنشره خالصًا لوجهه الكريم.</p>
+        <p>أهتم بنشر العلم الشرعي، وتحرير المسائل العلمية، وإعداد الرسائل والبحوث النافعة، رجاء الإسهام في نشر الخير والتذكير بما ينفع المسلمين.</p>
+        <p>وما كان في هذه المنشورات من صواب فمن فضل الله وتوفيقه، وما كان فيها من خطأ أو زلل فمن نفسي، والله ورسوله بريئان منه.</p>
+        <p>ولا أزعم لنفسي علمًا ولا فضلًا، وإنما أنا طالب علم، أتعلم وأبحث وأستفيد، وأسأل الله أن يغفر لي ولوالدي وللمسلمين، وأن يجعل هذا العمل حجةً لي لا عليَّ.</p>
+        <p>والله ولي التوفيق.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>مكتبة أبي الخطاب للعلوم الشرعية</p>
+    <nav aria-label="روابط التذييل">
+      <a href="./pages/library.html">المكتبة</a>
+      <a href="./pages/tweets.html">الفوائد</a>
+      <a href="./pages/contact.html">تواصل معنا</a>
+    </nav>
+  </footer>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/search.js"></script>
+  <script src="./assets/js/tweet-export.js"></script>
+</body>
+</html>

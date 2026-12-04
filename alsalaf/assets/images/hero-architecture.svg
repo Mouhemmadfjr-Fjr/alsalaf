@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1450" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#33594A"/>
+      <stop offset=".52" stop-color="#183A30"/>
+      <stop offset="1" stop-color="#0F2A22"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1" gradientTransform="matrix(660 470 -390 548 265 318)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C99C55" stop-opacity=".42"/>
+      <stop offset=".52" stop-color="#8D7548" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#0F2A22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arch" x1="325" y1="95" x2="325" y2="843" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8BD83" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#9B7840" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="515" y1="0" x2="1115" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F2A22" stop-opacity="0"/>
+      <stop offset=".54" stop-color="#0F2A22" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#0F2A22"/>
+    </linearGradient>
+    <pattern id="books" width="204" height="178" patternUnits="userSpaceOnUse">
+      <path d="M0 64h204M0 126h204M0 176h204" stroke="#D8BD83" stroke-opacity=".22" stroke-width="3"/>
+      <path d="M8 16h15v46H8zM27 8h19v54H27zM51 20h12v42H51zM68 12h22v50H68zM96 5h14v57H96zM116 17h18v45h-18zM139 9h12v53h-12zM157 22h19v40h-19zM181 13h15v49h-15z" fill="#AD8C51" fill-opacity=".26" stroke="#E1CB98" stroke-opacity=".28"/>
+      <path d="M12 25h7M32 17h9M73 21h12M100 15h7M120 27h10M160 32h12" stroke="#E1CB98" stroke-opacity=".38" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#lamp)" d="M0 0h1120v900H0z"/>
+  <path d="M54 900V425C54 197 167 72 326 72s272 125 272 353v475H54Z" fill="#102D25" fill-opacity=".32" stroke="url(#arch)" stroke-width="5"/>
+  <path d="M91 900V432c0-198 97-313 235-313s235 115 235 313v468H91Z" fill="#172F28" fill-opacity=".35" stroke="#D8BD83" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M145 900V465c0-154 74-244 181-244s181 90 181 244v435H145Z" fill="#0F2A22" fill-opacity=".46"/>
+  <path d="M153 495h346v405H153z" fill="url(#books)" opacity=".92"/>
+  <path d="M133 495h384M133 681h384M133 838h384" stroke="#C9A768" stroke-opacity=".42" stroke-width="9"/>
+  <path d="M184 900V504M485 900V504" stroke="#B5955A" stroke-opacity=".3" stroke-width="6"/>
+  <path d="M327 132v66M295 165h64" stroke="#D8BD83" stroke-opacity=".32" stroke-width="3"/>
+  <path d="M0 0h1600v900H0z" fill="url(#fade)"/>
+</svg>

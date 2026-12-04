@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المكتبة الشرعية | مكتبة أبي الخطاب</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="..">
+  <header class="site-header">
+    <a class="brand" href="../index.html" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية: مكتبة أبي الخطاب"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><circle cx="26" cy="26" r="19"/><path d="M12 19c5-2 10-1 14 2v15c-4-3-9-4-14-2zm28 0c-5-2-10-1-14 2v15c4-3 9-4 14-2zM26 21v15"/></svg></span><span class="brand-copy"><strong>أبو الخطاب</strong><small>للعلوم الشرعية</small></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+    <nav id="main-nav" class="main-nav"><a href="../index.html">الرئيسية</a><a href="./library.html" aria-current="page">المكتبة الشرعية</a><a href="./tweets.html">التغريدات والفوائد</a><a href="./about.html">عن أبي الخطاب</a><a href="./contact.html">تواصل معنا</a></nav>
+  </header>
+  <div class="page-hero"><p class="eyebrow">المكتبة الرقمية</p><h1>المكتبة الشرعية</h1></div>
+  <main class="section">
+    <div class="toolbar library-toolbar">
+      <label class="sr-only" for="library-search">البحث</label><input id="library-search" type="search" placeholder="ابحث باسم الكتاب أو المؤلف">
+      <div class="library-category-chips" id="library-category-chips" aria-label="تصنيفات الكتب"></div>
+      <label class="sr-only" for="author-filter">المؤلف</label><select id="author-filter"><option value="">كل المؤلفين</option></select>
+      <label class="sr-only" for="type-filter">النوع</label><select id="type-filter"><option value="">الكل</option><option value="book">كتاب</option><option value="volume">مجلد</option></select>
+      <select id="sort-books"><option value="title">ترتيب أبجدي</option><option value="date">الأحدث إضافة</option></select>
+    </div>
+    <p class="library-results-count" id="library-results-count" aria-live="polite"></p>
+    <div id="library-grid" class="card-grid library-grid"></div>
+  </main>
+  <footer class="site-footer"><p>مكتبة أبي الخطاب للعلوم الشرعية</p><nav><a href="../index.html">الرئيسية</a><a href="./tweets.html">الفوائد</a></nav></footer>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/library.js"></script>
+</body>
+</html>
