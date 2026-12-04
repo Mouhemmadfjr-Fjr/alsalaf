@@ -1,19 +1,5 @@
 [
   {
-    "id": "khattab-rasaail",
-    "title": "رسائل علمية مختارة",
-    "author": "أبو الخطاب",
-    "category": "khattab-books",
-    "type": "volume",
-    "cover": "",
-    "file": "",
-    "format": "PDF",
-    "size": "1.2 ميجابايت",
-    "dateAdded": "2026-11-17",
-    "source": "محتوى تجريبي للمكتبة",
-    "description": "مجموعة رسائل ومنثورات علمية تجريبية يمكن استبدالها بالمؤلفات الأصلية من اللوحة."
-  },
-  {
     "id": "knowledge-way",
     "title": "طريق طالب العلم",
     "author": "بكر أبو زيد",
