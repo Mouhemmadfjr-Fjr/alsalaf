@@ -15,7 +15,9 @@
       document.querySelector("#category-title").textContent = category.name;
       document.querySelector("#category-description").textContent = category.description || "";
       const categoryBooks = books.filter(book => book.category === id);
-      grid.innerHTML = categoryBooks.length ? categoryBooks.map(app.bookCard).join("") : app.emptyState("هذا المجلد قيد الإعداد حاليًا.");
+      grid.innerHTML = categoryBooks.length
+        ? `<div class="library-shelf"><div class="shelf-row">${categoryBooks.map(book => app.bookCard(book, true)).join("")}</div></div>`
+        : app.emptyState("هذا المجلد قيد الإعداد حاليًا.");
     } catch (error) { console.error(error); grid.innerHTML = app.emptyState("تعذر تحميل بيانات المجلد."); }
   }
   init();

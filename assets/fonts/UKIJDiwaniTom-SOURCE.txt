@@ -1,0 +1,17 @@
+UKIJ Diwani Tom web font
+
+Font: UKIJDiwaniTom-Regular.woff2
+Designer: Tursunjan Sultan ("alp"), Uyghur Computer Science Association
+Copyright: 2004-2010, Uyghur Computer Science Association
+License: SIL Open Font License 1.1 (OFL-1.1), as permitted by the Debian
+fonts-ukij-uyghur package's dual license (OFL-1.1 or LGPL-3).
+
+The WOFF2 file is distributed unmodified from the following repository
+snapshot:
+https://github.com/Mr-Amiin/arabic-keyboard/blob/71cfd1172243c1a94936c36f192356f88d2ce303/assets/fonts/calligraphy/ukijdiwanitom/UKIJDiwaniTom-Regular.woff2
+
+The font's licensing record is published by Debian:
+https://metadata.ftp-master.debian.org/changelogs/main/f/fonts-ukij-uyghur/stable_copyright
+
+The accompanying UKIJDiwaniTom-COPYRIGHT.txt contains the Debian copyright
+record and the full OFL-1.1 text.
