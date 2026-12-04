@@ -2,38 +2,30 @@
 .contact-card.whatsapp .contact-icon { background:#25D366; color:#fff; }
 .contact-card.telegram .contact-icon { background:#229ED9; color:#fff; }
 
-.social-contact-float {
-  position:fixed;
-  z-index:40;
-  inset-inline-start:20px;
-  inset-block-end:20px;
+.footer-contact-icons {
   display:flex;
-  flex-direction:column;
-  gap:10px;
+  align-items:center;
+  gap:8px;
 }
-.social-contact-float a {
-  width:54px;
-  height:54px;
+.footer-contact-icons a {
+  width:36px;
+  height:36px;
   display:grid;
   place-items:center;
-  border:2px solid rgba(255,255,255,.9);
   border-radius:50%;
   color:#fff;
-  box-shadow:0 4px 16px rgba(15,42,34,.24);
-  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  transition:transform .2s var(--ease),filter .2s var(--ease);
 }
-.social-contact-float a:hover,
-.social-contact-float a:focus-visible {
-  transform:translateY(-3px);
-  box-shadow:0 8px 20px rgba(15,42,34,.3);
+.footer-contact-icons a:hover,
+.footer-contact-icons a:focus-visible {
+  transform:translateY(-2px);
+  filter:brightness(1.12);
 }
-.social-contact-float .whatsapp { background:#25D366; }
-.social-contact-float .telegram { background:#229ED9; }
-.social-contact-float svg { width:28px; height:28px; fill:currentColor; }
-.social-contact-float a:focus-visible { outline:3px solid var(--gold-400); outline-offset:3px; }
+.footer-contact-icons .whatsapp { background:#25D366; }
+.footer-contact-icons .telegram { background:#229ED9; }
+.footer-contact-icons svg { width:20px; height:20px; fill:currentColor; }
+.footer-contact-icons a:focus-visible { outline:3px solid var(--gold-400); outline-offset:3px; }
 
-@media (max-width:480px) {
-  .social-contact-float { inset-inline-start:12px; inset-block-end:12px; gap:8px; }
-  .social-contact-float a { width:48px; height:48px; }
-  .social-contact-float svg { width:25px; height:25px; }
+.site-footer .footer-contact-icons {
+  margin-inline-start:-10px;
 }

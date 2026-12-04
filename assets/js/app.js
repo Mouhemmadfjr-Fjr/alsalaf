@@ -71,13 +71,29 @@
   ).join("");
   const contactMethods = document.querySelector("#contact-methods");
   if (contactMethods) contactMethods.innerHTML = contactMarkup;
-  const floatingContacts = document.createElement("nav");
-  floatingContacts.className = "social-contact-float";
-  floatingContacts.setAttribute("aria-label", "تواصل مباشرة");
-  floatingContacts.innerHTML = contactLinks.map(({ name, href, icon, className }) =>
-    `<a class="${className}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر ${name}" title="التواصل عبر ${name}">${icon}</a>`
-  ).join("");
-  document.body.append(floatingContacts);
+  document.querySelectorAll(".site-footer").forEach(footer => {
+    let footerNav = footer.querySelector("nav");
+    if (!footerNav) {
+      footerNav = document.createElement("nav");
+      footerNav.setAttribute("aria-label", "روابط التذييل");
+      footer.append(footerNav);
+    }
+
+    if (!footerNav.querySelector('a[href*="contact.html"]')) {
+      const contactPageLink = document.createElement("a");
+      contactPageLink.href = pageUrl("pages/contact.html");
+      contactPageLink.textContent = "تواصل معنا";
+      footerNav.append(contactPageLink);
+    }
+
+    const footerContactIcons = document.createElement("span");
+    footerContactIcons.className = "footer-contact-icons";
+    footerContactIcons.setAttribute("aria-label", "تواصل مباشرة");
+    footerContactIcons.innerHTML = contactLinks.map(({ name, href, icon, className }) =>
+      `<a class="${className}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر ${name}" title="التواصل عبر ${name}">${icon}</a>`
+    ).join("");
+    footerNav.append(footerContactIcons);
+  });
 
   const progress = document.createElement("div");
   progress.className = "reading-progress";
