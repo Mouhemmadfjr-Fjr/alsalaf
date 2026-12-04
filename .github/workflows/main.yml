@@ -1,1 +1,38 @@
+name: Validate static site
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static site files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("alsalaf/data").glob("*.json"))
+          if not files:
+              raise SystemExit("No JSON data files found in alsalaf/data")
+
+          for path in files:
+              with path.open(encoding="utf-8") as file:
+                  json.load(file)
+              print(f"Valid JSON: {path}")
+          PY
+
+      - name: Verify site entry point
+        run: test -s alsalaf/index.html
