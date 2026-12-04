@@ -54,6 +54,31 @@
     });
   }
 
+  const whatsappIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.48-8.44ZM12.1 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.9 9.91-9.9a9.83 9.83 0 0 1 7.01 2.9 9.83 9.83 0 0 1 2.9 7c0 5.47-4.45 9.9-9.92 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.18.2-.35.23-.65.08-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.58-.5-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.06 1.02-1.06 2.48 0 1.46 1.09 2.87 1.24 3.07.15.2 2.14 3.27 5.18 4.58.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.77-.73 2.02-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg>';
+  const telegramIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 3.06a1.5 1.5 0 0 0-1.57-.26L2.1 9.9a1.5 1.5 0 0 0 .15 2.83l4.68 1.55 1.55 4.68a1.5 1.5 0 0 0 2.83.15l7.1-18.27a1.5 1.5 0 0 0-.47-1.78ZM9.1 13.57l7.02-6.1-5.82 7.39a.5.5 0 0 0-.1.22l-.53 2.22-1.1-3.3 8.19-9.01-9.01 8.19-3.3-1.1 2.22-.53a.5.5 0 0 0 .22-.1Z"/></svg>';
+  const contactLinks = [
+    { name:"واتساب", detail:"+963 984 072 927", href:"https://wa.me/963984072927", icon:whatsappIcon, className:"whatsapp" },
+    { name:"تلغرام", detail:"@Alkhattab0984072927", href:"https://t.me/Alkhattab0984072927", icon:telegramIcon, className:"telegram" }
+  ];
+  const contactStyles = document.createElement("link");
+  contactStyles.rel = "stylesheet";
+  contactStyles.href = pageUrl("assets/css/social-contact.css");
+  document.head.append(contactStyles);
+  const contactMarkup = contactLinks.map(({ name, detail, href, icon, className }) =>
+    `<a class="contact-card ${className}" href="${href}" target="_blank" rel="noopener noreferrer">
+      <span class="contact-icon">${icon}</span><span><strong>${name}</strong><br><span dir="ltr">${detail}</span></span>
+    </a>`
+  ).join("");
+  const contactMethods = document.querySelector("#contact-methods");
+  if (contactMethods) contactMethods.innerHTML = contactMarkup;
+  const floatingContacts = document.createElement("nav");
+  floatingContacts.className = "social-contact-float";
+  floatingContacts.setAttribute("aria-label", "تواصل مباشرة");
+  floatingContacts.innerHTML = contactLinks.map(({ name, href, icon, className }) =>
+    `<a class="${className}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر ${name}" title="التواصل عبر ${name}">${icon}</a>`
+  ).join("");
+  document.body.append(floatingContacts);
+
   const progress = document.createElement("div");
   progress.className = "reading-progress";
   progress.setAttribute("aria-hidden", "true");
