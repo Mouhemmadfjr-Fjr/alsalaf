@@ -13,7 +13,7 @@
   }
 
   async function loadJson(path) {
-    const response = await fetch(`${root || "."}/${path}`);
+    const response = await fetch(`${root || "."}/${path}?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`تعذر تحميل ${path}`);
     return response.json();
   }
