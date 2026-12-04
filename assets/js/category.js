@@ -7,6 +7,75 @@
     other: "شرح"
   };
 
+  function getYouTubeId(value) {
+    if (!value) return "";
+    try {
+      const url = new URL(value);
+      if (url.hostname === "youtu.be") return url.pathname.slice(1).split("/")[0] || "";
+      if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(url.hostname)) {
+        if (url.pathname.startsWith("/embed/")) return url.pathname.split("/")[2] || "";
+        return url.searchParams.get("v") || "";
+      }
+      return "";
+    } catch {
+      return "";
+    }
+  }
+
+  function directVideoUrl(value) {
+    if (!value) return "";
+    try {
+      const url = new URL(value, location.href);
+      if (!["https:", "http:"].includes(url.protocol)) return "";
+      if (!/\.(mp4|webm|ogg)(?:$|[?#])/i.test(url.pathname)) return "";
+      return url.href;
+    } catch {
+      return "";
+    }
+  }
+
+  function safeDownloadUrl(value) {
+    if (!value) return "";
+    try {
+      const url = new URL(value, location.href);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function videoSection(item) {
+    const youTubeId = getYouTubeId(item.videoUrl);
+    const directUrl = directVideoUrl(item.videoUrl);
+    const downloadUrl = safeDownloadUrl(item.downloadUrl || (directUrl ? item.videoUrl : ""));
+    if (!youTubeId && !directUrl) return "";
+
+    let player = "";
+    if (youTubeId) {
+      player = `<div class="knowledge-video-player" data-youtube-id="${app.esc(youTubeId)}">
+        <button class="knowledge-video-lazy" type="button" aria-label="تشغيل ${app.esc(item.videoTitle || "الفيديو")}">
+          <span class="knowledge-video-play" aria-hidden="true"></span>
+          <span>${app.esc(item.videoTitle || "تشغيل الفيديو")}</span>
+        </button>
+      </div>`;
+    } else {
+      player = `<div class="knowledge-video-player">
+        <video class="knowledge-video" controls preload="none" playsinline>
+          <source src="${app.esc(directUrl)}">
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>`;
+    }
+
+    return `<div class="knowledge-videos">
+      ${player}
+      ${downloadUrl ? `<a class="knowledge-download" href="${app.esc(downloadUrl)}" ${downloadUrl === directUrl ? 'download' : 'target="_blank" rel="noopener noreferrer"'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+        <span>تحميل الفيديو</span>
+      </a>` : ""}
+    </div>`;
+  }
+
   function setTab(tabId) {
     document.querySelectorAll(".category-tab-button").forEach(button => {
       const selected = button.id === tabId;
@@ -24,6 +93,7 @@
       <div class="knowledge-card-heading"><span class="knowledge-badge">سؤال</span><h2>${app.esc(item.question)}</h2></div>
       <div class="knowledge-card-content"><h3>الجواب</h3><p>${app.esc(item.answer)}</p></div>
       ${item.source ? `<p class="knowledge-source">المصدر: ${app.esc(item.source)}</p>` : ""}
+      ${videoSection(item)}
     </article>`;
   }
 
@@ -35,11 +105,27 @@
       ${item.text ? `<blockquote class="explanation-text">${app.esc(item.text)}</blockquote>` : ""}
       ${item.source ? `<p class="knowledge-source">المصدر: ${app.esc(item.source)}</p>` : ""}
       <div class="knowledge-card-content"><h3>الشرح</h3><p>${app.esc(item.explanation)}</p></div>
+      ${videoSection(item)}
     </article>`;
   }
 
   async function init() {
     const id = new URL(location.href).searchParams.get("id");
+    document.querySelector(".category-content").addEventListener("click", event => {
+      const lazyButton = event.target.closest(".knowledge-video-lazy");
+      if (!lazyButton) return;
+      const player = lazyButton.closest("[data-youtube-id]");
+      const videoId = player?.dataset.youtubeId;
+      if (!videoId) return;
+      const iframe = document.createElement("iframe");
+      iframe.className = "knowledge-video-frame";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = lazyButton.getAttribute("aria-label") || "تشغيل الفيديو";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      player.replaceChildren(iframe);
+    });
     document.querySelector(".category-tabs").addEventListener("click", event => {
       const button = event.target.closest(".category-tab-button");
       if (button) setTab(button.id);
